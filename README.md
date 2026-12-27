@@ -73,13 +73,6 @@
 
 <img src="assets/sec-telemetry.svg" width="100%" alt="Live Telemetry &amp; Activity" />
 
-<!-- 3D Contribution Skyline (Animated 2D -> 3D Isometric Heatmap) -->
-<div align="center">
-  <img src="assets/contribution-skyline.gif" width="100%" alt="Parv Labs 3D Contribution Skyline" style="border-radius: 8px; border: 1px solid #22364f;" />
-</div>
-
-<br/>
-
 <!-- Stats, Streak & Top Languages Cards (Self-Hosted SVGs for 100% Uptime) -->
 <div align="center">
   <img src="assets/stats.svg" alt="Parv's GitHub Stats" height="155" />
@@ -102,13 +95,9 @@
 
 <br/>
 
-<!-- Contribution Grid Snake Animation -->
+<!-- 3D Contribution Skyline (Animated 2D -> 3D Isometric Heatmap) -->
 <div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/parvlabs/parvlabs/output/github-contribution-grid-snake-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/parvlabs/parvlabs/output/github-contribution-grid-snake.svg">
-    <img src="https://raw.githubusercontent.com/parvlabs/parvlabs/output/github-contribution-grid-snake-dark.svg" alt="Contribution Grid Snake" width="100%" />
-  </picture>
+  <img src="assets/contribution-skyline.gif" width="100%" alt="Parv Labs 3D Contribution Skyline" style="border-radius: 8px; border: 1px solid #22364f;" />
 </div>
 
 <br/>
