@@ -73,6 +73,13 @@
 
 <img src="assets/sec-telemetry.svg" width="100%" alt="Live Telemetry &amp; Activity" />
 
+<!-- 3D Contribution Skyline (Animated 2D -> 3D Isometric Heatmap) -->
+<div align="center">
+  <img src="assets/contribution-skyline.gif" width="100%" alt="Parv Labs 3D Contribution Skyline" style="border-radius: 8px; border: 1px solid #22364f;" />
+</div>
+
+<br/>
+
 <!-- Stats, Streak & Top Languages Cards (Self-Hosted SVGs for 100% Uptime) -->
 <div align="center">
   <img src="assets/stats.svg" alt="Parv's GitHub Stats" height="155" />
