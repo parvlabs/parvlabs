@@ -163,13 +163,40 @@ def fmt_date(d_str: str, with_year: bool = False) -> str:
     return dt.strftime("%b %d, %Y" if with_year else "%b %d").replace(" 0", " ")
 
 # --- Fonts ---
-FONT_BOLD_LG = ImageFont.truetype("C:/Windows/Fonts/segoeuib.ttf", 16)
-FONT_REG = ImageFont.truetype("C:/Windows/Fonts/segoeui.ttf", 15)
-FONT_STAT_VAL = ImageFont.truetype("C:/Windows/Fonts/segoeuib.ttf", 34)
-FONT_STAT_LBL = ImageFont.truetype("C:/Windows/Fonts/segoeui.ttf", 12)
-FONT_STAT_UNIT = ImageFont.truetype("C:/Windows/Fonts/segoeui.ttf", 13)
-FONT_MONO_SM = ImageFont.truetype("C:/Windows/Fonts/consola.ttf", 11)
-FONT_MONO_BOLD = ImageFont.truetype("C:/Windows/Fonts/consolab.ttf", 11)
+def load_font(candidates, size):
+    for path in candidates:
+        if os.path.exists(path):
+            return ImageFont.truetype(path, size)
+    return ImageFont.load_default()
+
+SANS_BOLD = [
+    "C:/Windows/Fonts/segoeuib.ttf",
+    "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+    "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
+]
+SANS_REG = [
+    "C:/Windows/Fonts/segoeui.ttf",
+    "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+    "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
+]
+MONO_REG = [
+    "C:/Windows/Fonts/consola.ttf",
+    "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf",
+    "/usr/share/fonts/truetype/liberation/LiberationMono-Regular.ttf",
+]
+MONO_BOLD = [
+    "C:/Windows/Fonts/consolab.ttf",
+    "/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf",
+    "/usr/share/fonts/truetype/liberation/LiberationMono-Bold.ttf",
+]
+
+FONT_BOLD_LG = load_font(SANS_BOLD, 16)
+FONT_REG = load_font(SANS_REG, 15)
+FONT_STAT_VAL = load_font(SANS_BOLD, 34)
+FONT_STAT_LBL = load_font(SANS_REG, 12)
+FONT_STAT_UNIT = load_font(SANS_REG, 13)
+FONT_MONO_SM = load_font(MONO_REG, 11)
+FONT_MONO_BOLD = load_font(MONO_BOLD, 11)
 
 W, H = 850, 440
 

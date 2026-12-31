@@ -1,0 +1,36 @@
+name: Update 3D Contribution Skyline
+
+on:
+  schedule:
+    - cron: "0 0 * * *" # Runs daily at midnight UTC
+  workflow_dispatch:
+
+jobs:
+  update-skyline:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Pillow & FFmpeg
+        run: |
+          pip install pillow
+          sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core
+
+      - name: Generate 3D Contribution Skyline GIF
+        run: python scripts/generate_skyline.py
+
+      - name: Commit updated skyline GIF
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add assets/contribution-skyline.gif
+          git diff --cached --quiet || git commit -m "Update contribution-skyline.gif - [skip ci]"
+          git push
